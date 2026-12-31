@@ -1,12 +1,12 @@
 .board {
-  position: fixed;
+  position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 1;
 }
 .board figure {
   pointer-events: auto;
-  max-width: 100%;
+  max-width: calc(50vw - 320px);
 
   position: absolute;
   margin: 0;
@@ -32,4 +32,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .board figure > * { animation: none }
+}
+
+@media (max-width: 1023px) {
+  .board figure { max-width: 160px }
+  .board figure > * { max-height: 64px }
 }

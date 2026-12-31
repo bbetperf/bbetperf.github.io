@@ -1,14 +1,27 @@
 // Coordinates are fractions of the available travel. Width is a percentage.
 const layout = {
   copybuttonpaste: [0.07, 0.02, 37],
-  copybuttonpasteframe: [0.97, 0.56, 46],
-  copypaste: [0.85, 0.91, 25],
-  copypasteframe: [0.03, 0.65, 35],
+  copybuttonpasteframe: [1, 0.56, 46],
+  copypaste: [0.96, 0.98, 25],
+  copypasteframe: [0, 0.65, 35],
   cursorDefault: [0.52, 0.03, 11],
   cursorElement: [0.91, 0.01, 23],
-  cursorpreshortcut: [0.93, 0.26, 16],
-  cursorShortcut: [0.14, 0.94, 21],
-  elementInsert: [0.57, 0.76, 23],
+  cursorpreshortcut: [1, 0.26, 16],
+  cursorShortcut: [0.04, 0.98, 21],
+  elementInsert: [0, 0.36, 23],
+};
+
+// Leave the narrow reading column clear until a piece is moved.
+const compact = {
+  copybuttonpaste: [0, 0.01],
+  cursorDefault: [0.51, 0.01],
+  cursorElement: [0.97, 0.01],
+  cursorpreshortcut: [0.65, 0.13],
+  cursorShortcut: [0.99, 0.15],
+  copybuttonpasteframe: [0, 0.89],
+  copypasteframe: [1, 0.89],
+  copypaste: [0.09, 0.98],
+  elementInsert: [0.77, 0.99],
 };
 
 export function mount(board, files) {
@@ -43,7 +56,8 @@ export function mount(board, files) {
     }
     if (controller.signal.aborted) return;
     const item = document.createElement("figure");
-    let [x,y,width] = Object.hasOwn(layout, stem) ? layout[stem] : [(i*.37)%1,(i*.61)%1,28];
+    const [startX,startY,width] = Object.hasOwn(layout, stem) ? layout[stem] : [(i*.37)%1,(i*.61)%1,28];
+    let x = startX, y = startY, moved = false;
     item.style.width = `min(${width}%, ${width * 7}px)`;
     item.style.setProperty("--delay", -i*1.37 + "s");
     item.tabIndex = 0;
@@ -52,6 +66,11 @@ export function mount(board, files) {
     board.append(item);
 
     function move(dx = 0, dy = 0) {
+      if (!moved) {
+        const narrow = board.clientWidth < 1024 && Object.hasOwn(compact, stem);
+        [x, y] = narrow ? compact[stem] : [startX, startY];
+      }
+      if (dx || dy) moved = true;
       const w = Math.max(1, board.clientWidth - item.offsetWidth - 12);
       const h = Math.max(1, board.clientHeight - item.offsetHeight - 24);
       x = Math.min(1, Math.max(0, x + dx/w));

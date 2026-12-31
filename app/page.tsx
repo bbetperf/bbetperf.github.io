@@ -10,7 +10,7 @@ export default function Home() {
     title: "Sandbox",
     description: "Go on, make a mess. Drag the pieces wherever you like.",
     href: "/sandbox",
-    date: "lifetime",
+    date: "Period 20XX",
     published: true,
   });
   const nuggets = getEntries("nuggets");
