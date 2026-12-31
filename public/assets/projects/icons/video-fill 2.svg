@@ -1,0 +1,10 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_65_565)">
+<path d="M3 6H8.4H11.1H21.9H24.6H30V30H3V6ZM15 15C15 16.6569 13.6569 18 12 18C10.3431 18 9 16.6569 9 15C9 13.3431 10.3431 12 12 12C13.6569 12 15 13.3431 15 15ZM33.0001 15C33.0001 14.1716 33.6716 13.5 34.5 13.5C35.3284 13.5 36 14.1716 36 15V21C36 21.8284 35.3284 22.4999 34.5 22.4999C33.6716 22.4999 33.0001 21.8284 33.0001 21V15Z" fill-rule="evenodd" clip-rule="evenodd" fill="black"/>
+</g>
+<defs>
+<clipPath id="clip0_65_565">
+<rect width="36" height="36" fill="white"/>
+</clipPath>
+</defs>
+</svg>
