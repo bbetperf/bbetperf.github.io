@@ -7,7 +7,6 @@ import styles from "./floating-images.module.css";
 type Asset = { src: string; name: string };
 
 export default function FloatingImages({ images }: { images: Asset[] }) {
-  const front = useRef(0);
   const layer = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -39,64 +38,15 @@ export default function FloatingImages({ images }: { images: Asset[] }) {
   return (
     <div ref={layer} className={styles.layer}>
       {images.map((image, index) => (
-        <FloatingImage key={image.src} image={image} index={index}
-          raise={(node) => { node.style.zIndex = String(++front.current); }} />
+        <FloatingImage key={image.src} image={image} index={index} />
       ))}
     </div>
   );
 }
 
-function FloatingImage({ image, index, raise }: {
-  image: Asset;
-  index: number;
-  raise: (node: HTMLElement) => void;
-}) {
-  const drag = useRef<{ id: number; x: number; y: number } | null>(null);
-
-  function move(node: HTMLElement, x: number, y: number) {
-    node.dataset.moved = "true";
-    const percent = (value: number, limit: number) =>
-      Math.min(100, Math.max(0, 100 * value / Math.max(1, limit))) + "%";
-    node.style.setProperty("--x", percent(x, document.documentElement.clientWidth - node.offsetWidth));
-    node.style.setProperty("--y", percent(y, document.documentElement.clientHeight - node.offsetHeight));
-  }
-
+function FloatingImage({ image, index }: { image: Asset; index: number }) {
   return (
-    <div
-      role="group"
-      aria-label={`Move ${image.name} by dragging or using arrow keys`}
-      tabIndex={0}
-      className={styles.asset}
-      style={{
-        animationDelay: `-${index * 2}s`,
-      } as React.CSSProperties}
-      onPointerDown={(event) => {
-        if (event.button !== 0 || drag.current) return;
-        const node = event.currentTarget;
-        const rect = node.getBoundingClientRect();
-        drag.current = { id: event.pointerId, x: event.clientX - rect.left, y: event.clientY - rect.top };
-        node.setPointerCapture(event.pointerId);
-        raise(node);
-      }}
-      onPointerMove={(event) => {
-        const start = drag.current;
-        if (start?.id === event.pointerId)
-          move(event.currentTarget, event.clientX - start.x, event.clientY - start.y);
-      }}
-      onLostPointerCapture={() => { drag.current = null; }}
-      onKeyDown={(event) => {
-        const delta = new Map([
-          ["ArrowLeft", [-1, 0]], ["ArrowRight", [1, 0]],
-          ["ArrowUp", [0, -1]], ["ArrowDown", [0, 1]],
-        ]).get(event.key);
-        if (!delta) return;
-        event.preventDefault();
-        const node = event.currentTarget;
-        const rect = node.getBoundingClientRect();
-        raise(node);
-        move(node, rect.left + delta[0] * 12, rect.top + delta[1] * 12);
-      }}
-    >
+    <div className={styles.asset} style={{ animationDelay: `-${index * 2}s` }}>
       {/\.svg$/i.test(image.src) ? (
         <span
           className={`${styles.icon} text-primary/10`}
