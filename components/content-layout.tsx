@@ -17,7 +17,7 @@ export default function ContentLayout({
   children,
 }: ContentLayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col items-center">
+    <div data-content-page className="relative flex min-h-screen flex-col items-center">
       <div className="flex max-w-[640px] w-full min-h-screen flex-col gap-24 py-24 px-6">
         <div className="flex flex-col gap-24">
           <Button asChild variant="link" size="link">

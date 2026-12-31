@@ -1,0 +1,62 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.asset[data-moved] {
+  position: fixed;
+  left: var(--x);
+  top: var(--y);
+  translate: calc(-1 * var(--x)) calc(-1 * var(--y));
+}
+
+.asset {
+  position: absolute;
+  left: var(--start-x);
+  top: var(--start-y);
+  translate: -50% -50%;
+  width: clamp(36px, calc(50vw - 320px), 170px);
+  aspect-ratio: 2 / 3;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.asset:has(.icon) {
+  width: 24px;
+  aspect-ratio: 1;
+}
+
+.icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentColor;
+  mask: center / contain no-repeat;
+}
+
+.asset > * {
+  pointer-events: none;
+  animation: float 5s ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+
+.asset:active {
+  cursor: grabbing;
+}
+
+.asset:is(:hover, :active, :focus-visible) > * {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  from { translate: calc(-1 * var(--drift)) -8px; }
+  to { translate: var(--drift) 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asset > * { animation: none; }
+}
