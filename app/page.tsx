@@ -1,10 +1,18 @@
-import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 import { getEntries } from "@/lib/content";
 
 export default function Home() {
   const projects = getEntries("projects");
+  const noque = projects.findIndex(entry => entry.slug === "noque");
+  projects.splice(noque < 0 ? projects.length : noque + 1, 0, {
+    slug: "sandbox",
+    title: "Sandbox",
+    description: "Go on, make a mess. Drag the pieces wherever you like.",
+    href: "/sandbox",
+    date: "lifetime",
+    published: true,
+  });
   const nuggets = getEntries("nuggets");
   const readings = getEntries("readings");
 
@@ -35,9 +43,6 @@ export default function Home() {
                 </Item>
               ))}
             </div>
-            <Button asChild variant="link" size="link" className="mx-3">
-              <Link href="/sandbox">Sandbox</Link>
-            </Button>
           </div>
 
           <div className="flex flex-col flex items-left gap-5">

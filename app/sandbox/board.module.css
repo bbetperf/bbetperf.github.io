@@ -1,11 +1,13 @@
 .board {
-  position: relative;
-  isolation: isolate;
-  min-height: 400px;
-  aspect-ratio: 1.22;
-  width: 100%;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 .board figure {
+  pointer-events: auto;
+  max-width: 100%;
+
   position: absolute;
   margin: 0;
   cursor: grab;
@@ -17,7 +19,7 @@
 .board figure > * {
   display: block;
   width: 100%;
-  max-height: 120px;
+  max-height: min(160px, 20dvh);
   object-fit: contain;
   pointer-events: none;
   animation: drift 4s ease-in-out infinite alternate;
@@ -25,8 +27,8 @@
 }
 .board figure:active > * { animation-play-state: paused }
 @keyframes drift {
-  from { transform: translateY(-6px) }
-  to { transform: translateY(6px) }
+  from { transform: translate(-4px, -10px) }
+  to { transform: translate(4px, 10px) }
 }
 @media (prefers-reduced-motion: reduce) {
   .board figure > * { animation: none }

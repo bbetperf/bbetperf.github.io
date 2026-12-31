@@ -9,7 +9,7 @@ export default function Sandbox() {
     .sort();
 
   return (
-    <ContentLayout title="Sandbox" date="" description="Drag the pieces around." backHref="/">
+    <ContentLayout title="Sandbox" date="lifetime" description="Long story short, I like to play. Your turn." backHref="/">
       <Board files={files} />
     </ContentLayout>
   );

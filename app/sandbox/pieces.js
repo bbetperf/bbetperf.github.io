@@ -1,14 +1,14 @@
 // Coordinates are fractions of the available travel. Width is a percentage.
 const layout = {
-  copybuttonpaste: [0.06, 0.06, 37],
-  copybuttonpasteframe: [0.98, 0.42, 46],
+  copybuttonpaste: [0.07, 0.02, 37],
+  copybuttonpasteframe: [0.97, 0.56, 46],
   copypaste: [0.85, 0.91, 25],
-  copypasteframe: [0.03, 0.61, 35],
-  cursorDefault: [0.52, 0.15, 11],
+  copypasteframe: [0.03, 0.65, 35],
+  cursorDefault: [0.52, 0.03, 11],
   cursorElement: [0.91, 0.01, 23],
-  cursorpreshortcut: [0.13, 0.29, 16],
-  cursorShortcut: [0.34, 0.97, 21],
-  elementInsert: [0.62, 0.68, 23],
+  cursorpreshortcut: [0.93, 0.26, 16],
+  cursorShortcut: [0.14, 0.94, 21],
+  elementInsert: [0.57, 0.76, 23],
 };
 
 export function mount(board, files) {
@@ -44,7 +44,7 @@ export function mount(board, files) {
     if (controller.signal.aborted) return;
     const item = document.createElement("figure");
     let [x,y,width] = Object.hasOwn(layout, stem) ? layout[stem] : [(i*.37)%1,(i*.61)%1,28];
-    item.style.width = width + "%";
+    item.style.width = `min(${width}%, ${width * 7}px)`;
     item.style.setProperty("--delay", -i*1.37 + "s");
     item.tabIndex = 0;
     item.setAttribute("aria-label", stem + ". Use arrow keys to move.");
@@ -52,12 +52,12 @@ export function mount(board, files) {
     board.append(item);
 
     function move(dx = 0, dy = 0) {
-      const w = Math.max(1, board.clientWidth - item.offsetWidth);
-      const h = Math.max(1, board.clientHeight - item.offsetHeight - 16);
+      const w = Math.max(1, board.clientWidth - item.offsetWidth - 12);
+      const h = Math.max(1, board.clientHeight - item.offsetHeight - 24);
       x = Math.min(1, Math.max(0, x + dx/w));
       y = Math.min(1, Math.max(0, y + dy/h));
-      item.style.left = x*w + "px";
-      item.style.top = 8 + y*h + "px";
+      item.style.left = 6 + x*w + "px";
+      item.style.top = 12 + y*h + "px";
     }
     positions.push(move);
     resize.observe(item);
