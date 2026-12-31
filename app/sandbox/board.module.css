@@ -1,0 +1,33 @@
+.board {
+  position: relative;
+  isolation: isolate;
+  min-height: 400px;
+  aspect-ratio: 1.22;
+  width: 100%;
+}
+.board figure {
+  position: absolute;
+  margin: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.board figure:active { cursor: grabbing }
+.board figure > * {
+  display: block;
+  width: 100%;
+  max-height: 120px;
+  object-fit: contain;
+  pointer-events: none;
+  animation: drift 4s ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+.board figure:active > * { animation-play-state: paused }
+@keyframes drift {
+  from { transform: translateY(-6px) }
+  to { transform: translateY(6px) }
+}
+@media (prefers-reduced-motion: reduce) {
+  .board figure > * { animation: none }
+}

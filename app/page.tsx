@@ -1,5 +1,6 @@
+import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
+import { Item, ItemContent, ItemDescription, ItemTitle } from "@/components/ui/item";
 import { getEntries } from "@/lib/content";
 
 export default function Home() {
@@ -23,14 +24,6 @@ export default function Home() {
           <div className="flex flex-col flex items-left gap-5">
             <p className="font-normal text-primary px-3">Projects</p>
             <div className="flex flex-col flex items-left">
-              <Item asChild>
-                <a href="/sandbox/">
-                  <ItemContent>
-                    <ItemTitle>Sandbox</ItemTitle>
-                    <ItemDescription>Drag floating icons, images, videos, and 3D models.</ItemDescription>
-                  </ItemContent>
-                </a>
-              </Item>
               {projects.map((entry) => (
                 <Item key={entry.slug} asChild>
                   <Link href={entry.href ?? `/projects/${entry.slug}`}>
@@ -42,6 +35,9 @@ export default function Home() {
                 </Item>
               ))}
             </div>
+            <Button asChild variant="link" size="link" className="mx-3">
+              <Link href="/sandbox">Sandbox</Link>
+            </Button>
           </div>
 
           <div className="flex flex-col flex items-left gap-5">
